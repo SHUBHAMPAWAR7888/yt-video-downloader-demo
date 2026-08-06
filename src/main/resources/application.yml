@@ -18,6 +18,7 @@ ffmpeg:
   path: C:\\ffmpeg-7.1.1-full_build\\bin\\ffmpeg.exe
   probePath: C:\\ffmpeg-7.1.1-full_build\\bin\\ffprobe.exe
   ytDlpPath: D:\yt-dlp.exe
+  denoPath: D:\deno.exe
 
 #video:
 #  input:
