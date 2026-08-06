@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -25,13 +26,7 @@ public class YouTubeController {
     private final YouTubeService youTubeService;
 
     @PostMapping("/download")
-    public ResponseEntity<StreamingResponseBody> download(
-            @RequestParam String url,
-            @RequestParam(defaultValue = "false") boolean audioOnly,
-            @RequestParam(required = false) String format,
-            @RequestParam(required = false) Integer quality,
-            @RequestParam(defaultValue = "false") boolean subtitles,
-            @RequestParam(defaultValue = "false") boolean playlist) {
+    public ResponseEntity<StreamingResponseBody> download(@RequestParam String url, @RequestParam(defaultValue = "false") boolean audioOnly, @RequestParam(required = false) String format, @RequestParam(required = false) Integer quality, @RequestParam(defaultValue = "false") boolean subtitles, @RequestParam(defaultValue = "false") boolean playlist) {
         DownloadResult result = youTubeService.downloadVideo(url, audioOnly, format, subtitles, playlist, quality);
 
         StreamingResponseBody responseBody = outputStream -> {
@@ -45,7 +40,7 @@ public class YouTubeController {
 
         HttpHeaders headers = new HttpHeaders();
 
-        headers.setContentDisposition(ContentDisposition.attachment().filename(result.fileName()).build());
+        headers.setContentDisposition(ContentDisposition.attachment().filename(result.fileName(), StandardCharsets.UTF_8).build());
 
         try {
             headers.setContentLength(Files.size(result.filePath()));
