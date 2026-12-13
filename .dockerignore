@@ -1,0 +1,17 @@
+.git
+.gitignore
+.gitattributes
+.gradle
+.idea
+.vscode
+.fastRequest
+build
+out
+bin
+docs
+README.md
+UsersShubhamPawarDesktopvideos
+/*.jar
+Dockerfile
+docker-compose.yml
+.dockerignore

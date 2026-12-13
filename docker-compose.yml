@@ -1,0 +1,15 @@
+services:
+  video-trimmer:
+    build: .
+    image: video-trimmer:latest
+    container_name: video-trimmer
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    # Uploads, split parts and downloads are written to /tmp and can be
+    # several GB; keep them on a volume instead of the container layer.
+    volumes:
+      - video-tmp:/tmp
+
+volumes:
+  video-tmp:
